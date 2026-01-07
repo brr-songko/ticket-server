@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  # MySQL: 메인 데이터베이스
+  mysql:
+    image: mysql:8.0
+    container_name: ticket-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ticket_db
+      TZ: Asia/Seoul
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./db_data:/var/lib/mysql # 데이터를 로컬 폴더에 저장 (컨테이너 내려도 유지)
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql # (선택) 위 DDL 을 파일로 저장해두면 자동 실행됨
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  # Redis: 캐싱 및 분산락 용도
+  redis:
+    image: redis:alpine
+    container_name: ticket-redis
+    ports:
+      - "6379:6379"
