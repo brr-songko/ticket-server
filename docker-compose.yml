@@ -13,12 +13,12 @@ services:
       - "3306:3306"
     volumes:
       - ./db_data:/var/lib/mysql # 데이터를 로컬 폴더에 저장 (컨테이너 내려도 유지)
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql # (선택) 위 DDL 을 파일로 저장해두면 자동 실행됨
+#      - ./init.sql:/docker-entrypoint-initdb.d/init.sql # (선택) 위 DDL 을 파일로 저장해두면 자동 실행됨
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
 
   # Redis: 캐싱 및 분산락 용도
   redis:
-    image: redis:alpine
+    image: redis:latest
     container_name: ticket-redis
     ports:
       - "6379:6379"
